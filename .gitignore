@@ -1,4 +1,4 @@
-# STM32CubeIDE build output and workspace files
+# STM32CubeIDE
 Debug/
 Release/
 .metadata/
@@ -7,3 +7,6 @@ Release/
 # Python
 __pycache__/
 .venv/
+
+# Personal
+terminal_cmds.md
