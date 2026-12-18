@@ -1,0 +1,9 @@
+# STM32CubeIDE build output and workspace files
+Debug/
+Release/
+.metadata/
+*.launch
+
+# Python
+__pycache__/
+.venv/
