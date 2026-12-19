@@ -10,6 +10,12 @@ import serial
 WINDOW = 500  # how many recent samples to show
 
 def fake_reading(t):
+    roll = 30.0 * math.sin(t) # tilts left and right with amplitude of 30
+    pitch = 15.0 * math.sin(t * 0.5) # tilts up and down with amplitude of 15
+    yaw = ((t * 20.0) % 360) - 180.0 # turns 180 degrees constantly
+
+    return (roll, pitch, yaw)
+
     """Return (roll, pitch, yaw) made from sine waves at time t (seconds)."""
     # TODO: return three values using math.sin, e.g. different speeds
     # and sizes for each, like 30*sin(t), 20*sin(0.5*t), 90*sin(0.2*t)
@@ -17,7 +23,6 @@ def fake_reading(t):
 
 def serial_reading(ser):
     """Read one line from the board. Return (roll, pitch, yaw) or None."""
-    roll =
     # TODO: readline -> decode -> strip -> split(",") -> three floats
     # wrap the conversion in try/except and return None on a bad line
     pass
