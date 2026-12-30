@@ -21,10 +21,12 @@
 #include "i2c.h"
 #include "usart.h"
 #include "gpio.h"
-#include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdio.h>
+#include "lsm6dsox.h"
+#include "lis3mdl.h"
 
 /* USER CODE END Includes */
 
@@ -46,7 +48,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+lsm6dsox_t imu;
+lis3mdl_t  mag;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -96,23 +99,16 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  // I2C scan
-  for (uint8_t a = 1; a < 128; a++)
-    if (HAL_I2C_IsDeviceReady(&hi2c1, a << 1, 2, 10) == HAL_OK)
-      printf("found 0x%02X\r\n", a);
-
   // WHO_AM_I checks
-  uint8_t id;
+  if (lsm6dsox_init(&imu, &hi2c1) == HAL_OK)
+      printf("LSM6DSOX OK\r\n");
+  else
+      printf("LSM6DSOX init FAILED\r\n");
 
-    if (HAL_I2C_Mem_Read(&hi2c1, 0x6A << 1, 0x0F, I2C_MEMADD_SIZE_8BIT, &id, 1, 100) == HAL_OK)
-      printf("LSM6DSOX WHO_AM_I = 0x%02X (expect 0x6C)\r\n", id);
-    else
-      printf("LSM6DSOX read failed\r\n");
-
-    if (HAL_I2C_Mem_Read(&hi2c1, 0x1E << 1, 0x0F, I2C_MEMADD_SIZE_8BIT, &id, 1, 100) == HAL_OK)
-      printf("LIS3MDL  WHO_AM_I = 0x%02X (expect 0x3D)\r\n", id);
-    else
-      printf("LIS3MDL read failed\r\n");
+  if (lis3mdl_init(&mag, &hi2c1) == HAL_OK)
+      printf("LIS3MDL OK\r\n");
+  else
+      printf("LIS3MDL init FAILED\r\n");
   /* USER CODE END 2 */
 
   /* Initialize leds */
