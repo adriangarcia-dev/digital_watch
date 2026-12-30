@@ -21,6 +21,7 @@
 #include "i2c.h"
 #include "usart.h"
 #include "gpio.h"
+#include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -57,7 +58,7 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 int _write(int file, char *ptr, int len) {
-	HAL_UART_Transmit(&huart2, (uint_8 *)ptr. len, HAL_MAX_DELAY);
+	HAL_UART_Transmit(&huart2, (uint8_t *)ptr, len, HAL_MAX_DELAY);
 	return len;
 }
 /* USER CODE END 0 */
@@ -109,11 +110,14 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  uint32_t count = 0;
   while (1)
   {
 
     /* -- Sample board code to toggle leds ---- */
     BSP_LED_Toggle(LED_GREEN);
+    printf("count %lu\r\n", count++);
+    HAL_Delay(500);
 
     /* USER CODE END WHILE */
 
