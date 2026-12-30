@@ -96,6 +96,23 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
+  // I2C scan
+  for (uint8_t a = 1; a < 128; a++)
+    if (HAL_I2C_IsDeviceReady(&hi2c1, a << 1, 2, 10) == HAL_OK)
+      printf("found 0x%02X\r\n", a);
+
+  // WHO_AM_I checks
+  uint8_t id;
+
+    if (HAL_I2C_Mem_Read(&hi2c1, 0x6A << 1, 0x0F, I2C_MEMADD_SIZE_8BIT, &id, 1, 100) == HAL_OK)
+      printf("LSM6DSOX WHO_AM_I = 0x%02X (expect 0x6C)\r\n", id);
+    else
+      printf("LSM6DSOX read failed\r\n");
+
+    if (HAL_I2C_Mem_Read(&hi2c1, 0x1E << 1, 0x0F, I2C_MEMADD_SIZE_8BIT, &id, 1, 100) == HAL_OK)
+      printf("LIS3MDL  WHO_AM_I = 0x%02X (expect 0x3D)\r\n", id);
+    else
+      printf("LIS3MDL read failed\r\n");
   /* USER CODE END 2 */
 
   /* Initialize leds */
